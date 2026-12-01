@@ -68,14 +68,17 @@ public class AuctionIntegrationEventMapper {
             return new MappedAuctionIntegrationEvent(
                     value.auctionId(), AuctionLifecycleEventContract.PARTITION_ADDED, value.occurredAt(),
                     new PartitionAddedIntegrationEventData(
-                            value.partitionId(), value.addedAmount(), value.newCurrentFunding()
+                            value.partitionId(), value.investorId(), value.addedAmount(), value.currency(), value.newCurrentFunding()
                     )
             );
         }
         if (event instanceof AuctionFullyFundedEvent value) {
             return new MappedAuctionIntegrationEvent(
                     value.auctionId(), AuctionLifecycleEventContract.AUCTION_FULLY_FUNDED, value.occurredAt(),
-                    new AuctionFullyFundedIntegrationEventData()
+                    new AuctionFullyFundedIntegrationEventData(
+                            value.invoiceId(), value.mypeId(), value.currency(), value.fundedAmount(),
+                            value.mypeAdvance()
+                    )
             );
         }
         if (event instanceof AuctionExpiredEvent value) {
